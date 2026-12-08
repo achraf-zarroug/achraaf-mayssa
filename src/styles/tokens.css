@@ -1,0 +1,41 @@
+:root {
+  /* Palette — Warm Ivory, Embossed Cream, Deep Espresso Bronze, Champagne Gold & Botanical Sage */
+  --color-ivory: #faf6f0;
+  --color-cream: #f3ece1;
+  --color-parchment: #ebe0d0;
+  --color-studio: #ece4d8;
+  --color-paper: #fdfbf8;
+  --color-espresso: #2e241d;
+  --color-bronze: #6e4e2e;
+  --color-bronze-deep: #4b3629;
+  --color-taupe: #6d5a4b;
+  --color-gold: #c6a46c;
+  --color-gold-light: #e2cca2;
+  --color-gold-dark: #9b7842;
+  --color-sage: #6a7763;
+  --color-sage-dark: #54614e;
+  --color-sage-soft: #eef2ec;
+
+  /* Typography */
+  --font-calligraphy: 'Aref Ruqaa', 'Amiri', Georgia, serif;
+  --font-editorial: 'Amiri', Georgia, serif;
+  --font-sans: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Tactile Embossed Stationery Shadows */
+  --shadow-folio:
+    0 32px 90px -28px rgba(46, 36, 29, 0.24),
+    0 12px 32px -16px rgba(110, 78, 46, 0.12);
+  --shadow-stationery:
+    0 20px 50px -22px rgba(46, 36, 29, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-wax:
+    0 14px 30px -8px rgba(46, 36, 29, 0.34),
+    0 4px 10px -2px rgba(110, 78, 46, 0.22),
+    inset 0 2px 5px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 8px rgba(110, 78, 46, 0.28);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 880ms;
+  --duration-doors: 1150ms;
+}

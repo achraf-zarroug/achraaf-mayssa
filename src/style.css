@@ -1,0 +1,285 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@theme {
+  --color-ivory: #faf6f0;
+  --color-cream: #f3ece1;
+  --color-parchment: #ebe0d0;
+  --color-studio: #ece4d8;
+  --color-paper: #fdfbf8;
+  --color-espresso: #2e241d;
+  --color-bronze: #6e4e2e;
+  --color-bronze-deep: #4b3629;
+  --color-taupe: #6d5a4b;
+  --color-gold: #c6a46c;
+  --color-gold-light: #e2cca2;
+  --color-gold-dark: #9b7842;
+  --color-sage: #6a7763;
+  --color-sage-dark: #54614e;
+
+  --font-calligraphy: 'Aref Ruqaa', 'Amiri', Georgia, serif;
+  --font-editorial: 'Amiri', Georgia, serif;
+  --font-sans: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-studio);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-studio);
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% 0%, rgba(253, 251, 248, 0.85) 0%, transparent 72%),
+      radial-gradient(circle at 12% 30%, rgba(198, 164, 108, 0.1) 0%, transparent 38%),
+      radial-gradient(circle at 88% 72%, rgba(106, 119, 99, 0.08) 0%, transparent 42%);
+    color: var(--color-espresso);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(198, 164, 108, 0.3);
+    color: var(--color-espresso);
+  }
+}
+
+/* Luxury Vertical Invitation Folio Shell */
+.invitation-folio {
+  background-color: var(--color-ivory);
+  box-shadow: var(--shadow-folio);
+}
+
+/* Frosted ivory card resting over botanical illustrations */
+.frosted-ivory-card {
+  background: rgba(253, 251, 248, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(198, 164, 108, 0.34);
+  box-shadow:
+    0 18px 42px -18px rgba(46, 36, 29, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+/* Cotton-paper embossed envelope door texture */
+.envelope-door-surface {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 253, 249, 0.65) 0%, transparent 58%),
+    radial-gradient(circle at 75% 80%, rgba(198, 164, 108, 0.16) 0%, transparent 55%),
+    linear-gradient(160deg, #f6ede1 0%, #ede0ce 55%, #e5d4be 100%);
+}
+
+/* Tactile embossed champagne wax seal */
+.wax-seal-surface {
+  background:
+    radial-gradient(circle at 32% 28%, #f8efe0 0%, #e7d4b6 36%, #cfb282 72%, #b5925d 100%);
+  box-shadow: var(--shadow-wax);
+}
+
+/* Watercolor multiply helper so white backgrounds melt seamlessly into ivory paper */
+.watercolor-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Subtle cotton grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(110, 78, 46, 0.05) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+
+/* Champagne gold metallic shimmer */
+.gold-shimmer-text {
+  background: linear-gradient(
+    115deg,
+    #8c6a37 12%,
+    #c6a46c 44%,
+    #ead4aa 54%,
+    #9f7d45 78%,
+    #6e4e2e 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 8.5s ease-in-out infinite;
+}
+
+/* Staggered entrance choreography */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: editorialRise var(--duration-reveal) var(--ease-editorial) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Arch wreath gentle bloom on curtain reveal */
+.arch-bloom {
+  opacity: 0;
+  transform: translateY(20px) scale(0.94);
+  animation: archBloom 1.15s var(--ease-editorial) forwards;
+  animation-delay: 180ms;
+}
+
+/* Scroll-triggered reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 820ms var(--ease-editorial),
+    transform 820ms var(--ease-editorial);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle botanical breathing motion */
+.botanical-float {
+  animation: botanicalFloat 9s ease-in-out infinite;
+}
+
+.seal-pulse {
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+/* Countdown digit smooth transition */
+.digit-roll-enter-active,
+.digit-roll-leave-active {
+  transition:
+    opacity 280ms var(--ease-editorial),
+    transform 280ms var(--ease-editorial);
+}
+
+.digit-roll-enter-from {
+  opacity: 0;
+  transform: translateY(7px);
+}
+
+.digit-roll-leave-to {
+  opacity: 0;
+  transform: translateY(-7px);
+}
+
+/* Curtain fade-out transition */
+.curtain-dissolve-leave-active {
+  pointer-events: none;
+  transition:
+    opacity 720ms var(--ease-editorial),
+    transform 720ms var(--ease-editorial);
+}
+
+.curtain-dissolve-leave-to {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+/* Toast & drawer transitions */
+.toast-fade-enter-active,
+.toast-fade-leave-active {
+  transition:
+    opacity 280ms var(--ease-editorial),
+    transform 280ms var(--ease-editorial);
+}
+
+.toast-fade-enter-from,
+.toast-fade-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Keyframes */
+@keyframes editorialRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes archBloom {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes botanicalFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(0.9deg);
+  }
+}
+
+@keyframes sealPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes goldShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .arch-bloom,
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  .botanical-float,
+  .seal-pulse,
+  .gold-shimmer-text {
+    animation: none;
+  }
+
+  .gold-shimmer-text {
+    color: var(--color-bronze);
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+  }
+
+  .digit-roll-enter-active,
+  .digit-roll-leave-active,
+  .toast-fade-enter-active,
+  .toast-fade-leave-active,
+  .curtain-dissolve-leave-active {
+    transition: none;
+  }
+}
