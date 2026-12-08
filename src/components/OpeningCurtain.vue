@@ -21,10 +21,21 @@ const showArchCopy = ref<boolean>(false);
 
 let copyTimer: number | undefined;
 let autoFinishTimer: number | undefined;
+let touchStartY: number | null = null;
 
 function clearTimers(): void {
   window.clearTimeout(copyTimer);
   window.clearTimeout(autoFinishTimer);
+}
+
+function lockScroll(): void {
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+}
+
+function unlockScroll(): void {
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
 }
 
 function openEnvelope(): void {
@@ -37,18 +48,39 @@ function openEnvelope(): void {
 
   copyTimer = window.setTimeout(() => {
     showArchCopy.value = true;
-  }, 420);
+  }, 380);
 
   autoFinishTimer = window.setTimeout(() => {
-    document.body.style.overflow = '';
-    emit('complete');
-  }, 4200);
+    enterInvitation();
+  }, 2900);
 }
 
 function enterInvitation(): void {
   clearTimers();
-  document.body.style.overflow = '';
+  unlockScroll();
   emit('complete');
+}
+
+function handleArchWheel(event: WheelEvent): void {
+  if (phase.value === 'arch' && event.deltaY > 10) {
+    enterInvitation();
+  }
+}
+
+function handleArchTouchStart(event: TouchEvent): void {
+  if (phase.value === 'arch' && event.touches[0]) {
+    touchStartY = event.touches[0].clientY;
+  }
+}
+
+function handleArchTouchMove(event: TouchEvent): void {
+  if (phase.value === 'arch' && touchStartY !== null && event.touches[0]) {
+    const deltaY = touchStartY - event.touches[0].clientY;
+    if (deltaY > 24) {
+      touchStartY = null;
+      enterInvitation();
+    }
+  }
 }
 
 onMounted(() => {
@@ -61,12 +93,12 @@ onMounted(() => {
     return;
   }
 
-  document.body.style.overflow = 'hidden';
+  lockScroll();
 });
 
 onUnmounted(() => {
   clearTimers();
-  document.body.style.overflow = '';
+  unlockScroll();
 });
 </script>
 
@@ -79,12 +111,15 @@ onUnmounted(() => {
   >
     <!-- Centered Folio Frame matching main invitation proportions -->
     <div
-      class="relative h-[100dvh] w-full max-w-[540px] overflow-hidden bg-paper shadow-[0_32px_90px_-28px_rgba(46,36,29,0.28)] sm:border-x sm:border-gold/30"
+      class="relative h-full w-full max-w-[540px] overflow-hidden bg-paper shadow-[0_32px_90px_-28px_rgba(46,36,29,0.28)] sm:border-x sm:border-gold/30"
     >
       <!-- LAYER 1 (Underneath): Arched Botanical Welcome Screen (00:01 -> 00:06) -->
       <div
         class="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#fdfaf6] via-[#faf4ec] to-[#f7efe4] px-6 py-10 text-center sm:py-12"
         @click="phase === 'arch' ? enterInvitation() : undefined"
+        @wheel.passive="handleArchWheel"
+        @touchstart.passive="handleArchTouchStart"
+        @touchmove.passive="handleArchTouchMove"
       >
         <!-- Soft watercolor background washes in corners -->
         <div

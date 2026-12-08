@@ -30,7 +30,6 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: clip;
   }
 
   body {
@@ -41,7 +40,14 @@
       radial-gradient(circle at 12% 30%, rgba(198, 164, 108, 0.1) 0%, transparent 38%),
       radial-gradient(circle at 88% 72%, rgba(106, 119, 99, 0.08) 0%, transparent 42%);
     color: var(--color-espresso);
-    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  #invitation {
+    scroll-margin-top: 0;
   }
 
   ::selection {
@@ -129,15 +135,17 @@
 /* Scroll-triggered reveal */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(14px);
+  will-change: opacity, transform;
   transition:
-    opacity 820ms var(--ease-editorial),
-    transform 820ms var(--ease-editorial);
+    opacity 620ms var(--ease-editorial),
+    transform 620ms var(--ease-editorial);
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
 /* Gentle botanical breathing motion */

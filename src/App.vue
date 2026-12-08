@@ -33,7 +33,7 @@ function handleReplayIntro(): void {
 </script>
 
 <template>
-  <div class="relative min-h-screen overflow-x-clip sm:py-6">
+  <div class="relative min-h-screen sm:py-6">
     <!-- Wax-Seal Twin-Door Opening & Arched Welcome Curtain -->
     <Transition name="curtain-dissolve">
       <OpeningCurtain
@@ -68,7 +68,7 @@ function handleReplayIntro(): void {
 
     <!-- Centered Vertical Editorial Invitation Folio (full-bleed on mobile, framed folio on desktop) -->
     <div
-      class="invitation-folio relative mx-auto w-full max-w-[540px] overflow-hidden sm:rounded-[2rem] sm:border sm:border-gold/30"
+      class="invitation-folio relative mx-auto w-full max-w-[540px] overflow-x-clip sm:rounded-[2rem] sm:border sm:border-gold/30"
     >
       <main>
         <HeroInvitation :key="heroRevealKey" :event="EVENT_DETAILS" />
