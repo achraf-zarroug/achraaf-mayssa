@@ -1,12 +1,46 @@
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 
-export default defineConfig({
-  plugins: [vue(), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': '/src',
+function socialMetaOriginPlugin(siteOrigin: string): Plugin {
+  return {
+    name: 'social-meta-origin',
+    transformIndexHtml(html) {
+      const normalizedOrigin = siteOrigin.replace(/\/+$/, '');
+      const ogImageUrl = normalizedOrigin
+        ? `${normalizedOrigin}/og-image.jpg`
+        : '/og-image.jpg';
+      const ogUrlTag = normalizedOrigin
+        ? `<meta property="og:url" content="${normalizedOrigin}/" />`
+        : '';
+
+      return html
+        .replace(/__OG_IMAGE_URL__/g, ogImageUrl)
+        .replace('__OG_URL_TAG__', ogUrlTag);
     },
-  },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', '');
+  const rawHost =
+    env.VITE_SITE_URL ||
+    env.VERCEL_PROJECT_PRODUCTION_URL ||
+    env.VERCEL_URL ||
+    '';
+
+  const siteOrigin = rawHost
+    ? rawHost.startsWith('http://') || rawHost.startsWith('https://')
+      ? rawHost
+      : `https://${rawHost}`
+    : '';
+
+  return {
+    plugins: [vue(), tailwindcss(), socialMetaOriginPlugin(siteOrigin)],
+    resolve: {
+      alias: {
+        '@': '/src',
+      },
+    },
+  };
 });
