@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/og-image.jpg",
+      "source": "/(og-image|og-invitation-card)\\.jpg",
       "headers": [
         {
           "key": "Cache-Control",

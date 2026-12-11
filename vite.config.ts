@@ -2,16 +2,14 @@ import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
-const OG_IMAGE_VERSION = '2';
-
 function socialMetaOriginPlugin(siteOrigin: string): Plugin {
   return {
     name: 'social-meta-origin',
     transformIndexHtml(html) {
       const normalizedOrigin = siteOrigin.replace(/\/+$/, '');
       const ogImageUrl = normalizedOrigin
-        ? `${normalizedOrigin}/og-image.jpg?v=${OG_IMAGE_VERSION}`
-        : `/og-image.jpg?v=${OG_IMAGE_VERSION}`;
+        ? `${normalizedOrigin}/og-invitation-card.jpg`
+        : '/og-invitation-card.jpg';
       const ogUrlTag = normalizedOrigin
         ? `<meta property="og:url" content="${normalizedOrigin}/" />\n    <link rel="canonical" href="${normalizedOrigin}/" />`
         : '';

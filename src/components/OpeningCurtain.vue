@@ -20,12 +20,11 @@ const doorsParted = ref<boolean>(false);
 const showArchCopy = ref<boolean>(false);
 
 let copyTimer: number | undefined;
-let autoFinishTimer: number | undefined;
-let touchStartY: number | null = null;
+let finishTimer: number | undefined;
 
 function clearTimers(): void {
   window.clearTimeout(copyTimer);
-  window.clearTimeout(autoFinishTimer);
+  window.clearTimeout(finishTimer);
 }
 
 function lockScroll(): void {
@@ -48,51 +47,16 @@ function openEnvelope(): void {
 
   copyTimer = window.setTimeout(() => {
     showArchCopy.value = true;
-  }, 380);
+  }, 420);
 
-  autoFinishTimer = window.setTimeout(() => {
-    enterInvitation();
-  }, 2900);
-}
-
-function enterInvitation(): void {
-  clearTimers();
-  unlockScroll();
-  emit('complete');
-}
-
-function handleArchWheel(event: WheelEvent): void {
-  if (phase.value === 'arch' && event.deltaY > 10) {
-    enterInvitation();
-  }
-}
-
-function handleArchTouchStart(event: TouchEvent): void {
-  if (phase.value === 'arch' && event.touches[0]) {
-    touchStartY = event.touches[0].clientY;
-  }
-}
-
-function handleArchTouchMove(event: TouchEvent): void {
-  if (phase.value === 'arch' && touchStartY !== null && event.touches[0]) {
-    const deltaY = touchStartY - event.touches[0].clientY;
-    if (deltaY > 24) {
-      touchStartY = null;
-      enterInvitation();
-    }
-  }
+  // Unskippable full choreography: let the doors glide open and the botanical arch play cleanly
+  finishTimer = window.setTimeout(() => {
+    unlockScroll();
+    emit('complete');
+  }, 3400);
 }
 
 onMounted(() => {
-  const prefersReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReducedMotion) {
-    emit('complete');
-    return;
-  }
-
   lockScroll();
 });
 
@@ -104,7 +68,7 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="fixed inset-0 z-50 flex items-center justify-center bg-studio/95 backdrop-blur-xs"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-studio/95 backdrop-blur-xs select-none"
     role="dialog"
     aria-modal="true"
     aria-label="مقدمة دعوة عقد القران"
@@ -113,13 +77,9 @@ onUnmounted(() => {
     <div
       class="relative h-full w-full max-w-[540px] overflow-hidden bg-paper shadow-[0_32px_90px_-28px_rgba(46,36,29,0.28)] sm:border-x sm:border-gold/30"
     >
-      <!-- LAYER 1 (Underneath): Arched Botanical Welcome Screen (00:01 -> 00:06) -->
+      <!-- LAYER 1 (Underneath): Unskippable Arched Botanical Welcome Sequence -->
       <div
-        class="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#fdfaf6] via-[#faf4ec] to-[#f7efe4] px-6 py-10 text-center sm:py-12"
-        @click="phase === 'arch' ? enterInvitation() : undefined"
-        @wheel.passive="handleArchWheel"
-        @touchstart.passive="handleArchTouchStart"
-        @touchmove.passive="handleArchTouchMove"
+        class="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#fdfaf6] via-[#faf4ec] to-[#f7efe4] px-6 py-12 text-center sm:py-14"
       >
         <!-- Soft watercolor background washes in corners -->
         <div
@@ -176,9 +136,9 @@ onUnmounted(() => {
           />
         </div>
 
-        <!-- Bottom poetic invitation text + Enter CTA -->
+        <!-- Bottom poetic welcome copy (plays to completion without skip controls) -->
         <div
-          class="relative z-10 flex flex-col items-center transition delay-500 duration-700"
+          class="relative z-10 flex flex-col items-center pb-2 transition delay-500 duration-700"
           :class="showArchCopy ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'"
         >
           <p class="text-xs text-taupe sm:text-sm">
@@ -190,19 +150,10 @@ onUnmounted(() => {
           <p class="mt-0.5 text-xs text-taupe">
             بحضوركم تكتمل الحكاية
           </p>
-
-          <button
-            type="button"
-            class="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-gold/55 bg-paper/90 px-6 py-2.5 text-xs font-medium text-bronze shadow-xs transition hover:border-gold-dark hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-sm"
-            @click.stop="enterInvitation"
-          >
-            <span>دخول إلى بطاقة الدعوة</span>
-            <span aria-hidden="true">↓</span>
-          </button>
         </div>
       </div>
 
-      <!-- LAYER 2 (Foreground): Twin Embossed Envelope Doors + Wax Seal (00:00) -->
+      <!-- LAYER 2 (Foreground): Twin Embossed Envelope Doors + Wax Seal -->
       <div
         dir="ltr"
         class="absolute inset-0 z-20 flex"
@@ -225,7 +176,7 @@ onUnmounted(() => {
           <div class="paper-grain absolute inset-0 opacity-75" aria-hidden="true" />
         </div>
 
-        <!-- Interactive Wax Seal centered on seam -->
+        <!-- Interactive Wax Seal centered on seam (only way to enter: tap seal to play full animation) -->
         <div
           dir="rtl"
           class="absolute inset-0 flex flex-col items-center justify-center transition-all duration-500 ease-out"
@@ -234,7 +185,7 @@ onUnmounted(() => {
           <button
             type="button"
             class="group flex cursor-pointer flex-col items-center focus-visible:outline-none"
-            aria-label="اضغط لفتح بطاقة دعوة عقد قران أشرف وميساء"
+            aria-label="اضغط على الختم لفتح بطاقة دعوة عقد قران أشرف وميساء"
             @click.stop="openEnvelope"
           >
             <!-- Sculpted Wax Seal Medallion -->
@@ -268,15 +219,6 @@ onUnmounted(() => {
             >
               اضغط على الختم لفتح الدعوة
             </span>
-          </button>
-
-          <!-- Discreet Skip option -->
-          <button
-            type="button"
-            class="absolute bottom-8 cursor-pointer text-xs text-taupe/85 underline decoration-gold/60 underline-offset-4 transition hover:text-espresso"
-            @click.stop="enterInvitation"
-          >
-            تخطي المقدمة
           </button>
         </div>
       </div>
